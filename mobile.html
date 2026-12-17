@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schedule for LCSA Amharic Outreach Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LCSA Schedule – Mobile</title>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
 <style>
 :root{--blue:#5198D3;--mid:#3D82BC;--dark:#2C6798;--line:#B9CFE4;--alt:#EAF2FA;--ink:#2b3a4a}
@@ -45,6 +45,57 @@ tr td.rowbtn{background:#fff;min-width:30px}
 .mbox textarea{width:100%;height:260px;font-family:monospace;font-size:11px;border:1px solid var(--line);border-radius:5px;padding:8px}
 .mbox ol{font-size:13px;line-height:1.55}
 .hint{font-size:12.5px;color:#555}
+/* Mobile-friendly layout: each Friday becomes a readable card, with program tabs. */
+.mobile-pager{display:none}
+@media (max-width: 760px) {
+  .mobile-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 12px 0;padding:10px 12px;background:#fff;border:1px solid #d8e5f1;border-radius:13px;box-shadow:0 2px 8px rgba(35,78,115,.06)}
+  .mobile-pager button{min-height:40px;padding:8px 11px;font-size:13px;white-space:nowrap}
+  .mobile-pager button:disabled{opacity:.38;cursor:not-allowed}
+  .pager-count{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+  .pager-count strong{font-size:13px;color:#245f91;overflow-wrap:anywhere}
+  .pager-count span{font-size:11px;color:#71869a}
+
+  body { background:#f5f8fc; font-size:15px; }
+  .banner { padding:12px 14px; gap:10px; flex-wrap:nowrap; }
+  .banner img { height:44px; flex:0 0 auto; }
+  .banner h1 { font-size:17px; line-height:1.2; }
+  .banner .sub { font-size:11px; line-height:1.35; }
+  .toolbar { position:static; padding:10px 12px; gap:7px; border-bottom:1px solid var(--line); }
+  .toolbar > button, .toolbar > .btn { min-height:42px; padding:10px 12px; font-size:13px; }
+  #branchChips { order:-1; width:100%; display:flex!important; overflow-x:auto; padding:2px 0 6px; gap:6px!important; }
+  #branchChips .chip { min-height:40px; white-space:nowrap; flex:0 0 auto; }
+  #monthFilter, #yearFilter { flex:1 1 calc(50% - 8px); min-width:0; min-height:42px; font-size:14px; }
+  #search { flex:1 1 100%; width:100%; min-height:42px; font-size:15px; }
+  #addRow, #manageDropdowns { flex:1 1 calc(50% - 8px); }
+  #delSel { flex:1 1 calc(50% - 8px); }
+  #expCsv, #expXlsx, #impFile, #syncBtn, #printBtn { flex:1 1 calc(50% - 8px); }
+  #status { padding:8px 14px; font-size:12px; line-height:1.4; }
+  .wrap { padding:8px 10px 24px; overflow:visible; }
+  #grid { display:block; width:100%; min-width:0; border-collapse:separate; border-spacing:0; background:transparent; }
+  #grid thead { display:none; }
+  #grid tbody { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+  #grid tbody tr { display:block; background:#fff; border:1px solid #d8e5f1; border-radius:15px; overflow:hidden; box-shadow:0 2px 9px rgba(35,78,115,.08); }
+  #grid tbody tr.sel { outline:2px solid #8bbbe4; }
+  #grid tbody td { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; min-width:0; min-height:48px; padding:9px 12px; border:0; border-bottom:1px solid #edf2f7; text-align:right; font-size:14px; }
+  #grid tbody td::before { content:attr(data-label); flex:1 1 auto; min-width:0; text-align:left; color:#52677c; font-size:12px; font-weight:700; line-height:1.25; }
+  #grid tbody td.date { display:block; padding:13px 14px; background:linear-gradient(120deg,#eaf4fd,#f5f9ff); color:#245f91; font-size:16px; text-align:left; white-space:normal; }
+  #grid tbody td.date::before { content:"FRIDAY"; display:block; margin-bottom:4px; color:#6d91b0; font-size:10px; letter-spacing:1.2px; }
+  #grid tbody td.colhide { display:none!important; }
+  #grid tbody td .cell-select { width: min(65%, 260px); min-width:0; max-width:65%; min-height:38px; padding:7px 8px; border:1px solid #d5e3ef; border-radius:8px; background:#fbfdff; font-size:14px; text-align:right; }
+  #grid tbody td[contenteditable]:not(.date) { text-align:right; overflow-wrap:anywhere; }
+  #grid tbody td.rowbtn { display:flex; justify-content:flex-end; min-height:38px; padding:4px 12px; border:0; background:#fff; }
+  #grid tbody td.rowbtn::before { content:"Remove Friday"; color:#9a6470; font-size:11px; }
+  #grid tbody td.rowbtn .del { padding:4px 8px; font-size:18px; }
+  .mbox { width:calc(100% - 20px); margin:10px auto; padding:18px 15px; border-radius:14px; }
+  .mbox h2 { font-size:19px; }
+  .mbox input, .mbox select, .mbox textarea { font-size:16px!important; }
+  .mbox textarea { min-height:180px; }
+}
+@media (max-width: 380px) {
+  .banner h1 { font-size:15px; }
+  #grid tbody td { padding:8px 10px; gap:8px; }
+  #grid tbody td .cell-select { max-width:60%; width:60%; }
+}
 @media print{.toolbar,#status,.del,.rowbtn{display:none!important}body{background:#fff}table{min-width:0}}
 </style>
 </head>
@@ -79,6 +130,12 @@ tr td.rowbtn{background:#fff;min-width:30px}
   <button id="printBtn" class="ghost">Print</button>
 </div>
 <div id="status"></div>
+
+<div class="mobile-pager" id="mobilePager" aria-label="Friday schedule navigation">
+  <button type="button" id="prevFriday" class="ghost" aria-label="Previous Friday">← Previous</button>
+  <div class="pager-count"><strong id="pagerDate">Friday schedule</strong><span id="pagerCount">1 of 1</span></div>
+  <button type="button" id="nextFriday" aria-label="Next Friday">Next →</button>
+</div>
 
 <div class="wrap">
 <table id="grid">
@@ -268,6 +325,34 @@ function load() {
 }
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(rows)); }
 
+let mobilePageIndex = 0;
+function updateMobilePager() {
+  const cards = Array.from($("tbody").children);
+  const isMobile = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
+  if (!isMobile) {
+    cards.forEach(card => card.style.display = "");
+    return;
+  }
+  if (!cards.length) {
+    mobilePageIndex = 0;
+    $("pagerDate").textContent = "No Fridays found";
+    $("pagerCount").textContent = "0 of 0";
+    $("prevFriday").disabled = true;
+    $("nextFriday").disabled = true;
+    return;
+  }
+  mobilePageIndex = Math.max(0, Math.min(mobilePageIndex, cards.length - 1));
+  cards.forEach((card, index) => card.style.display = index === mobilePageIndex ? "block" : "none");
+  const dateCell = cards[mobilePageIndex].querySelector("td.date");
+  $("pagerDate").textContent = dateCell ? dateCell.textContent : "Friday schedule";
+  $("pagerCount").textContent = `${mobilePageIndex + 1} of ${cards.length}`;
+  $("prevFriday").disabled = mobilePageIndex === 0;
+  $("nextFriday").disabled = mobilePageIndex === cards.length - 1;
+}
+$("prevFriday").onclick = () => { mobilePageIndex = Math.max(0, mobilePageIndex - 1); updateMobilePager(); };
+$("nextFriday").onclick = () => { mobilePageIndex += 1; updateMobilePager(); };
+window.addEventListener("resize", updateMobilePager);
+
 function render() {
   const tbody = $("tbody");
   tbody.innerHTML = "";
@@ -282,6 +367,7 @@ function render() {
     COLUMNS.forEach(col => {
       const td = document.createElement("td");
       td.dataset.key = col.key;
+      td.dataset.label = col.label;
       td.dataset.branch = col.branch || "date";
       if (col.key === "date") {
         td.textContent = r[col.key];
@@ -326,6 +412,7 @@ function render() {
   if (!tbody.children.length && (mf || yf))
     status("No Fridays match the selected month/year yet — use '+ Add Friday' to add them.", true);
   applyBranch();
+  updateMobilePager();
 }
 
 function refreshMonthFilter() {
@@ -526,6 +613,13 @@ document.querySelectorAll("#bandRow td[data-b]").forEach(td => td.onclick = () =
   document.querySelector(`#branchChips .chip[data-b="${td.dataset.b}"]`).click());
 
 rows = load();
+if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) {
+  curBranch = "children";
+  const initialChip = document.querySelector('#branchChips .chip[data-b="children"]');
+  if (initialChip) {
+    document.querySelectorAll("#branchChips .chip").forEach(c => c.classList.toggle("active", c === initialChip));
+  }
+}
 refreshMonthFilter();
 refreshYearFilter();
 $("monthFilter").value = localStorage.getItem("lcsa_month") || "";
